@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>Pokémon Émeraude FR</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;background:#071b12;color:white;font-family:Arial,sans-serif;text-align:center;padding:25px 15px}
+
+h1{font-size:25px}
+
+p{color:#c4d2c8}
+
+main{max-width:800px;margin:25px auto;background:#10271b;border:1px solid #28543a;border-radius:16px;padding:20px}
+
+label{display:block;background:#f0d95b;color:#142015;padding:16px;border-radius:12px;font-weight:bold;cursor:pointer}
+
+input{display:none}
+
+#status{margin:18px 0}
+
+#game{width:100%;aspect-ratio:3/2;background:#000;overflow:hidden}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Pokémon Émeraude FR</h1>
+
+<p>Retrouve ton aventure Pokémon sur ton navigateur.</p>
+
+<main>
+
+<label for="rom">🎮 CHOISIR MA ROM POKÉMON ÉMERAUDE</label>
+
+<input id="rom" type="file" accept=".gba">
+
+<p id="status">Sélectionne ton fichier Pokémon Émeraude .gba.</p>
+
+<div id="game"></div>
+
+</main>
+
+<script>
+
+const input = document.getElementById("rom");
+
+const status = document.getElementById("status");
+
+input.addEventListener("change", function() {
+
+  const file = input.files[0];
+
+  if (!file) return;
+
+  if (!file.name.toLowerCase().endsWith(".gba")) {
+
+    status.textContent = "Choisis un fichier .gba.";
+
+    return;
+
+  }
+
+  status.textContent = "Chargement du jeu...";
+
+  window.EJS_player = "#game";
+
+  window.EJS_core = "gba";
+
+  window.EJS_gameUrl = URL.createObjectURL(file);
+
+  window.EJS_gameName = "Pokémon Émeraude FR";
+
+  window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
+
+  window.EJS_startOnLoaded = true;
+
+  const script = document.createElement("script");
+
+  script.src = window.EJS_pathtodata + "loader.js";
+
+  script.onload = function() {
+
+    status.textContent = "Émulateur chargé.";
+
+  };
+
+  script.onerror = function() {
+
+    status.textContent = "Erreur de chargement. Vérifie ta connexion.";
+
+  };
+
+  document.body.appendChild(script);
+
+});
+
+</script>
+
+</body>
+
+</html>
