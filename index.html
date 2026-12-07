@@ -12,23 +12,17 @@
 
 <style>
 
-*{box-sizing:border-box}
+body{margin:0;background:#10141d;color:white;font-family:Arial;text-align:center;padding:25px 15px}
 
-body{margin:0;background:#071b12;color:white;font-family:Arial,sans-serif;text-align:center;padding:25px 15px}
+h1{color:#55c878}
 
-h1{font-size:25px}
+p{color:#cbd2df}
 
-p{color:#c4d2c8}
+button,.file{display:inline-block;background:#2685ef;color:white;border:0;border-radius:12px;padding:16px 22px;font-size:17px;margin:12px;cursor:pointer}
 
-main{max-width:800px;margin:25px auto;background:#10271b;border:1px solid #28543a;border-radius:16px;padding:20px}
+#game{width:100%;max-width:640px;margin:20px auto;aspect-ratio:4/3;background:#000}
 
-label{display:block;background:#f0d95b;color:#142015;padding:16px;border-radius:12px;font-weight:bold;cursor:pointer}
-
-input{display:none}
-
-#status{margin:18px 0}
-
-#game{width:100%;aspect-ratio:3/2;background:#000;overflow:hidden}
+#game canvas{max-width:100%;max-height:100%}
 
 </style>
 
@@ -38,69 +32,43 @@ input{display:none}
 
 <h1>Pokémon Émeraude FR</h1>
 
-<p>Retrouve ton aventure Pokémon sur ton navigateur.</p>
+<p>Choisis ta propre copie du jeu pour commencer.</p>
 
-<main>
+<label class="file">
 
-<label for="rom">🎮 CHOISIR MA ROM POKÉMON ÉMERAUDE</label>
+📂 Choisir ma ROM Pokémon Émeraude
 
-<input id="rom" type="file" accept=".gba">
+<input id="rom" type="file" accept=".gba" hidden>
 
-<p id="status">Sélectionne ton fichier Pokémon Émeraude .gba.</p>
+</label>
+
+<div id="status">La ROM reste sur ton appareil.</div>
 
 <div id="game"></div>
 
-</main>
-
 <script>
 
-const input = document.getElementById("rom");
+const input=document.getElementById("rom");
 
-const status = document.getElementById("status");
+input.addEventListener("change",()=>{
 
-input.addEventListener("change", function() {
+  const file=input.files[0];
 
-  const file = input.files[0];
+  if(!file)return;
 
-  if (!file) return;
+  document.getElementById("status").textContent="Chargement du jeu...";
 
-  if (!file.name.toLowerCase().endsWith(".gba")) {
+  window.EJS_player="#game";
 
-    status.textContent = "Choisis un fichier .gba.";
+  window.EJS_core="gba";
 
-    return;
+  window.EJS_gameUrl=URL.createObjectURL(file);
 
-  }
+  window.EJS_pathtodata="https://cdn.emulatorjs.org/stable/data/";
 
-  status.textContent = "Chargement du jeu...";
+  const script=document.createElement("script");
 
-  window.EJS_player = "#game";
-
-  window.EJS_core = "gba";
-
-  window.EJS_gameUrl = URL.createObjectURL(file);
-
-  window.EJS_gameName = "Pokémon Émeraude FR";
-
-  window.EJS_pathtodata = "https://cdn.emulatorjs.org/stable/data/";
-
-  window.EJS_startOnLoaded = true;
-
-  const script = document.createElement("script");
-
-  script.src = window.EJS_pathtodata + "loader.js";
-
-  script.onload = function() {
-
-    status.textContent = "Émulateur chargé.";
-
-  };
-
-  script.onerror = function() {
-
-    status.textContent = "Erreur de chargement. Vérifie ta connexion.";
-
-  };
+  script.src=window.EJS_pathtodata+"loader.js";
 
   document.body.appendChild(script);
 
